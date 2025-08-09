@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block body %}
+<div class="py-4">
+    <h1 class="display-4 fw-bold">Дело о трёх смертях</h1>
+    <p class="fs-4">
+        Три человека были найдены мёртвыми при загадочных обстоятельствах.
+        Все что у тебя есть — база данных, связанная с этим делом.
+        Твоя задача — расследовать его, используя SQL-запросы.
+    </p>
+    <p class="fs-4">
+        Каждый уровень — это часть расследования. Ты будешь использовать SQL для поиска улик, людей, раскрытия убийцы и его мотивов.
+    </p>
+    <button class="btn btn-primary btn-lg mb-space" onclick="scrollToForm()">Начать расследование</button>
+</div>
+
+<!-- КНОПКА показать схему -->
+<input type="checkbox" id="show-schema" hidden>
+<label for="show-schema" class="btn btn-outline-secondary mb-3">Схема БД</label>
+
+<div class="schema-container">
+    <img src="{{ url_for('static', filename='165401.png') }}" alt="Схема базы данных" class="schema-image">
+</div>
+
+<!-- Контейнер для всех шагов -->
+<div id="level-container" class="mt-5">
+    <!-- Первый шаг -->
+    <div class="step-block">
+        <h2>Шаг 1: Найти жертв отравления</h2>
+        <p class="fs-5 mb-4">Найди всех жертв, которые умерли от отравления за ноябрь 2024.</p>
+
+        <form class="sql-form">
+            <div class="mb-3">
+                <label class="form-label">SQL-запрос:</label>
+                <textarea class="form-control" name="query" rows="6" placeholder="SELECT * FROM ..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Выполнить</button>
+            <button type="reset" class="btn btn-secondary">Сбросить</button>
+        </form>
+
+        <div class="results mt-4"></div>
+    </div>
+</div>
+
+<!-- Кнопка добавить следующий шаг -->
+<div class="mt-4">
+    <button id="add-step-btn" class="btn btn-outline-primary">Следующий шаг</button>
+</div>
+
+<!-- Скрипт -->
+<script src="{{ url_for('static', filename='scripts.js') }}"></script>
+{% endblock %}

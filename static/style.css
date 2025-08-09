@@ -1,0 +1,56 @@
+/* Фиксированная шапка сверху */
+header {
+    position: sticky;       /* шапка остаётся наверху при прокрутке */
+    top: 0;
+    padding: 20px;          /* отступы внутри шапки */
+    z-index: 1000;          /* поверх других элементов */
+    background: #fff;       /* белый фон */
+}
+
+/* Логотип в шапке */
+.header__img {
+    height: 48px;
+    width: 48px;
+}
+
+/* Плавная прокрутка по якорям (если используются) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Отступ после кнопки "Начать расследование" */
+.mb-space {
+    margin-bottom: 100px;
+}
+
+/* Скрыть схему, если чекбокс не активен */
+#show-schema:not(:checked) + label + .schema-container {
+    display: none;
+}
+
+/* Показать схему, если чекбокс активен */
+#show-schema:checked + label + .schema-container {
+    display: block;
+}
+
+/* Обёртка вокруг схемы БД */
+.schema-container {
+    margin-bottom: 40px;
+}
+
+/* Изображение схемы базы данных */
+.schema-image {
+    max-width: 870px;        /* максимум 870px */
+    width: 100%;             /* растягивается по ширине контейнера */
+    height: auto;            /* сохраняет пропорции */
+    border: 1px solid #ccc;  /* светло-серая рамка */
+    padding: 10px;
+    border-radius: 6px;      /* скругление углов */
+    background-color: #fff;
+}
+
+/* Класс для скрытия элементов */
+.hidden {
+    display: none;
+}
+

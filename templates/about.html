@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Статистика прохождения квеста
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">Статистика прохождения квеста</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Фамилия</th>
+                    <th>Время прохождения</th>
+                    <th>Баллы</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in stats %}
+                <tr>
+                    <td>{{ record.surname }}</td>
+                    <td>{{ record["Время прохождения"] }}</td>
+                    <td>{{ record["Баллы"] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
