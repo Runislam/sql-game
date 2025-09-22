@@ -18,7 +18,6 @@
     <button class="btn btn-primary btn-lg mb-space" onclick="scrollToForm()">Начать расследование</button>
 </div>
 
-<!-- КНОПКА показать схему -->
 <input type="checkbox" id="show-schema" hidden>
 <label for="show-schema" class="btn btn-outline-secondary mb-3">Схема БД</label>
 
@@ -26,9 +25,7 @@
     <img src="{{ url_for('static', filename='165401.png') }}" alt="Схема базы данных" class="schema-image">
 </div>
 
-<!-- Контейнер для всех шагов -->
 <div id="level-container" class="mt-5">
-    <!-- Первый шаг -->
     <div class="step-block">
         <h2>Шаг 1: Найти жертв отравления</h2>
         <p class="fs-5 mb-4">Найди всех жертв, которые умерли от отравления за ноябрь 2024.</p>
@@ -46,11 +43,9 @@
     </div>
 </div>
 
-<!-- Кнопка добавить следующий шаг -->
 <div class="mt-4">
     <button id="add-step-btn" class="btn btn-outline-primary">Следующий шаг</button>
 </div>
 
-<!-- Скрипт -->
 <script src="{{ url_for('static', filename='scripts.js') }}"></script>
 {% endblock %}

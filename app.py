@@ -5,7 +5,7 @@ import psycopg2.extras
 from config import DB_CONFIG
 
 app = Flask(__name__)
-app.secret_key = "очень_секретный_ключ"  # любой, просто нужен для session
+app.secret_key = "очень_секретный_ключ"
 
 
 def run_sql(query):
@@ -20,7 +20,6 @@ def run_sql(query):
                 raw_rows = cur.fetchall()
                 colnames = [desc[0] for desc in cur.description]
 
-                # Преобразуем каждую строку: если значение — дата/время, форматируем
                 rows = []
                 for row in raw_rows:
                     formatted_row = []
@@ -42,12 +41,10 @@ def home():
         query = request.form.get("query")
         headers, rows, error = run_sql(query)
 
-        # Сохраняем результат во временную сессию
         session['result'] = {'headers': headers, 'rows': rows, 'error': error}
 
-        return redirect(url_for('home'))  # Перенаправление — ключ
+        return redirect(url_for('home'))
 
-    # При GET: достаём результат из session и удаляем
     result = session.pop('result', None)
 
     headers = result['headers'] if result else None
@@ -55,22 +52,6 @@ def home():
     error = result['error'] if result else None
 
     return render_template("home.html", headers=headers, rows=rows, error=error)
-
-@app.route("/run_query", methods=["POST"])
-def run_query():
-    query = request.form.get("query")
-    headers, rows, error = run_sql(query)
-    return render_template("tables.html", headers=headers, rows=rows, error=error)
-
-@app.route("/about")
-def about():
-    stats = [
-        {'surname': 'Иванов И.', 'Время прохождения': '00:12:35', 'Баллы': 95},
-        {'surname': 'Петров П.', 'Время прохождения': '00:15:10', 'Баллы': 88},
-        {'surname': 'Васнецов И.', 'Время прохождения': '00:16:32', 'Баллы': 86},
-        {'surname': 'Шерлок Х.', 'Время прохождения': '00:16:59', 'Баллы': 85}
-    ]
-    return render_template('about.html', stats=stats)
 
 
 
